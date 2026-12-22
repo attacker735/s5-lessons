@@ -12,6 +12,7 @@ services:
       - ${AIRFLOW_DAGS_DIR:-./dags}:/lessons/dags
     environment:
       AIRFLOW_VAR_EXAMPLE_STG_DDL_FILES_PATH: "/lessons/dags/examples/stg/init_schema_dag/ddl"
+      _PIP_ADDITIONAL_REQUIREMENTS: "apache-airflow-providers-mongo"
     restart: unless-stopped
 
   metabase:
